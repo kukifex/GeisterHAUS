@@ -1,0 +1,30 @@
+/* GeisterHAUS - the few HTML parts: loading moon, turn-the-tablet picture, parents' page */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0b33; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; font-family: ui-rounded, "Arial Rounded MT Bold", "Arial Rounded MT", "Nunito", "Trebuchet MS", system-ui, sans-serif; }
+#feld { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#laden { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #3a3192, #0d0b33 70%); transition: opacity .7s; z-index: 5; }
+#laden.weg { opacity: 0; pointer-events: none; }
+#laden .mond { position: relative; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fffef2, #f6e7c4 60%, #cbbcee); box-shadow: 0 0 70px rgba(214, 208, 255, .55); animation: wiegen 2.6s ease-in-out infinite; }
+#laden i { position: absolute; top: 62px; width: 26px; height: 13px; border: 6px solid #6a4f98; border-top: 0; border-radius: 0 0 20px 20px; }
+#laden i:nth-child(1) { left: 30px; } #laden i:nth-child(2) { right: 30px; }
+#laden b { position: absolute; left: 60px; top: 94px; width: 30px; height: 15px; border-radius: 0 0 20px 20px; background: #d8608e; }
+@keyframes wiegen { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-12px); } }
+#drehen { display: none; position: fixed; inset: 0; z-index: 6; background: #17124a; align-items: center; justify-content: center; }
+#drehen .tablet { width: 120px; height: 170px; border: 10px solid #ffe9a8; border-radius: 20px; animation: drehen 2.6s ease-in-out infinite; }
+@keyframes drehen { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (max-aspect-ratio: 9/10) { #drehen { display: flex; } }
+#eltern { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(12, 8, 40, .72); }
+#eltern[hidden] { display: none; }
+.blatt { box-sizing: border-box; width: min(760px, 94vw); max-height: 94vh; overflow: auto; padding: 22px 30px; border-radius: 26px; background: #fff7e6; color: #2b1c50; border: 6px solid #c98a4e; font-size: 17px; line-height: 1.4; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.blatt h2 { margin: 0 0 10px; font-size: 26px; }
+.blatt .spalten { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4px 26px; }
+.blatt label { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.blatt label.wahl { justify-content: space-between; }
+.blatt input[type=checkbox] { width: 26px; height: 26px; accent-color: #5a45b0; }
+.blatt select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 2px solid #b9a4e0; background: #fff; color: inherit; max-width: 62%; }
+.blatt p { margin: 10px 0; } .blatt .klein { font-size: 14px; color: #5a4a7c; } .blatt a { color: #5a45b0; }
+.blatt .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.blatt button { font: inherit; min-height: 46px; padding: 8px 18px; border-radius: 16px; border: 2px solid #b9a4e0; background: #efe6ff; color: #2b1c50; }
+.blatt button.haupt { background: #5a45b0; border-color: #5a45b0; color: #fff; }
+.blatt :focus-visible { outline: 3px solid #e8862e; outline-offset: 2px; }
+#bildrate { position: fixed; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 9; font: 600 13px/1.3 ui-monospace, monospace; color: #fff; background: rgba(0, 0, 0, .55); padding: 3px 8px; border-radius: 8px; pointer-events: none; white-space: pre; }
+@media (max-width: 640px) { .blatt .spalten { grid-template-columns: 1fr; } }

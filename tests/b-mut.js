@@ -1,0 +1,5 @@
+/* Rooms in the courage steps and weathers, with a ghost out: ?bilder=b-mut&nur=keller,turm  -> m-<room>-<step>.jpg */
+window.BILDER = async h => {
+    const GH = window.GH, W = { kuschelig: 'schnee', normal: 'gewitter', mutig: 'klar' }; GH.stand.erklaert = 9; const n = GH.neueNacht();
+    for (const id of (GH.frage.get('nur') || 'keller').split(',')) { for (const m in W) { const g = GH.geisterFolge.find(x => GH.geister[x].raum === id); n.geister[0] = { id: g, raum: id, ding: GH.verstecke(id)[2], da: false }; n.gross.raum = 'x'; GH.einst.mut = m; n.wetter = W[m]; n.fest = GH.frage.has('fest'); GH.blende.ziel = 0; GH.geh('raum', { raum: id }); while (GH.szene.wartet) { GH.szene.raum.baue(500); GH.takt(1 / 60); await new Promise(r => setTimeout(r)); } GH.geistBild(g, true); h.lauf(1); const q = GH.szene.gaeste[0]; if (q) { q.raus(); } h.lauf(2.2); h.finger([[260, 640]]); h.lauf(.5); GH.blende.t = 0; GH.bild.blende.an = 0; await h.bild('m-' + id + '-' + m); h.finger([]); } GH.raeumeFrei(); }
+};

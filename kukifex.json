@@ -1,0 +1,10 @@
+{
+    "titel": "GeisterHAUS",
+    "text": "Lustige Geister fangen",
+    "bild": "img/app-512.png",
+    "farbe": "#5a45b0",
+    "status": "preview",
+    "ab": 4,
+    "reihenfolge": 15,
+    "version": "js/kern.js"
+}

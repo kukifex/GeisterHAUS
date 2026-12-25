@@ -1,0 +1,1 @@
+window.BILDER = async h => { h.lauf(1.5); h.finger([[-250, 560], [330, 480]]); h.lauf(.4); await h.bild('a'); h.finger([[-30, 700]]); h.lauf(.4); await h.bild('b'); h.finger([[-600, 300], [-400, 650], [-200, 800], [0, 300], [150, 600], [300, 850], [450, 400], [620, 700]]); h.lauf(.4); await h.bild('acht'); };

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>GeisterHAUS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GeisterHAUS">
+    <meta name="theme-color" content="#120d38">
+    <meta name="description" content="Lustige Geister fangen: ein Spiel für zwei Kinder ab 4 an einem Tablet. Ohne Lesen, läuft ganz auf dem Gerät.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/app-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="img/app-167.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/app-152.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/app-192.png">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <canvas id="feld"></canvas>
+
+    <div id="laden" aria-hidden="true"><div class="mond"><i></i><i></i><b></b></div></div>
+    <div id="drehen" aria-hidden="true"><div class="tablet"></div></div>
+
+    <div id="eltern" hidden>
+        <div class="blatt">
+            <h2>Für Eltern</h2>
+            <div class="spalten">
+                <div>
+                    <label><input type="checkbox" id="e-ton"> Geräusche</label>
+                    <label><input type="checkbox" id="e-musik"> Musik</label>
+                    <label><input type="checkbox" id="e-stimme"> Sprecherstimme</label>
+                </div>
+                <div>
+                    <label class="wahl">Mut-Stufe
+                        <select id="e-mut">
+                            <option value="kuschelig">Kuschelig (helles Haus)</option>
+                            <option value="normal">Normal</option>
+                            <option value="mutig">Mutig (dunkler)</option>
+                        </select>
+                    </label>
+                    <label class="wahl">Bildqualität
+                        <select id="e-qualitaet">
+                            <option value="auto">Automatisch</option>
+                            <option value="hoch">Hoch (scharf)</option>
+                            <option value="spar">Sparsam (flüssiger, kühler)</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <p id="e-stand"></p>
+            <p class="klein"><strong>Zu zweit spielen:</strong> Vier oder fünf Finger gleichzeitig können auf dem iPad die App wechseln. Dagegen hilft der geführte Zugriff:
+                iPad-Einstellungen → Bedienungshilfen → Geführter Zugriff einschalten, dann im Spiel dreimal die obere Taste (oder Home-Taste) drücken.</p>
+            <p class="klein">Lautstärke über die Tasten am Gerät. Kein Konto, keine Werbung, keine Daten verlassen das Gerät. Die Sprecherstimme ist computererzeugt.
+                Grafik mit <a href="lib/pixi-LICENSE.txt" target="_blank" rel="noopener">PixiJS (MIT-Lizenz)</a>.<br><span id="e-version"></span></p>
+            <div class="knoepfe">
+                <button type="button" id="e-nutzung" hidden>Nutzung ansehen</button>
+                <button type="button" id="e-leer">Album und Nacht löschen</button>
+                <button type="button" id="e-neu">Neu laden</button>
+                <button type="button" id="e-zu" class="haupt">Fertig</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/pixi.min.js"></script>
+    <script src="js/kern.js"></script>
+    <script src="js/frisch.js"></script>
+    <script src="js/tonliste.js"></script>
+    <script src="js/licht.js"></script>
+    <script src="js/stift.js"></script>
+    <script src="js/kulisse.js"></script>
+    <script src="js/raum.js"></script>
+    <script src="js/gemein.js"></script>
+    <script src="js/geist.js"></script>
+    <script src="js/texte.js"></script>
+    <script src="js/ton.js"></script>
+    <script src="js/stimme.js"></script>
+    <script src="stimme/index.js"></script>
+    <script src="js/raeume/halle.js"></script>
+    <script src="js/geister/halle.js"></script>
+    <script src="js/raeume/kueche.js"></script>
+    <script src="js/geister/kueche.js"></script>
+    <script src="js/raeume/speisekammer.js"></script>
+    <script src="js/geister/speisekammer.js"></script>
+    <script src="js/raeume/keller.js"></script>
+    <script src="js/geister/keller.js"></script>
+    <script src="js/raeume/gewaechshaus.js"></script>
+    <script src="js/geister/gewaechshaus.js"></script>
+    <script src="js/raeume/musikzimmer.js"></script>
+    <script src="js/geister/musikzimmer.js"></script>
+    <script src="js/raeume/bibliothek.js"></script>
+    <script src="js/geister/bibliothek.js"></script>
+    <script src="js/raeume/turm.js"></script>
+    <script src="js/geister/turm.js"></script>
+    <script src="js/raeume/dachboden.js"></script>
+    <script src="js/geister/dachboden.js"></script>
+    <script src="js/raeume/kinderzimmer.js"></script>
+    <script src="js/geister/kinderzimmer.js"></script>
+    <script src="js/raeume/schlafzimmer.js"></script>
+    <script src="js/geister/schlafzimmer.js"></script>
+    <script src="js/raeume/bad.js"></script>
+    <script src="js/geister/bad.js"></script>
+    <script src="js/katze.js"></script>
+    <script src="js/nacht.js"></script>
+    <script src="js/spiel.js"></script>
+    <script src="js/gross.js"></script>
+    <script src="js/haus.js"></script>
+    <script src="js/fest.js"></script>
+    <script src="js/album.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/nutzung.js"></script>
+    <script src="js/nutzung-app.js"></script>
+    <script src="js/los.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* The rules of tests/t-raum.js for all twelve rooms and sixty ghosts, plus: no two ghosts share name, colour and sentence. ?ohnebild=1&bilder=t-raeume */
+window.BILDER = async h => {
+    const GH = window.GH, T = window.PRUEF(h), ton = GH.ton, get = GH.frage.get.bind(GH.frage); let id = ''; GH.frage.get = k => k === 'raum' ? id : get(k); await new Promise((ok, nein) => { const s = document.createElement('script'); s.src = 'tests/t-raum.js'; s.onload = ok; s.onerror = nein; document.body.appendChild(s); }); const eins = window.BILDER; let n = 0;
+    for (id of GH.RUNDWEG) { await h.wo('regeln ' + id); GH.szene = { r: new GH.Raum(GH.raeume[id]) }; await eins(h); T.ok(id + ': ' + GH.ergebnis.dinge + ' Dinge', !GH.ergebnis.falsch.length && GH.ergebnis.dinge >= 15, GH.ergebnis.falsch.join(' | ')); n += GH.ergebnis.dinge; }
+    GH.ton = ton; const G = GH.geisterFolge.map(i => GH.geister[i]); T.ok('60 Geister', G.length === 60); T.ok('zwölf Räume, ' + n + ' Dinge', GH.RUNDWEG.length === 12); for (const k of ['name', 'satz', 'farbe']) { const s = new Set(G.map(g => g[k])); T.ok('verschieden: ' + k, s.size === 60 || k === 'farbe' && s.size > 48, s.size); } T.ok('alle Klänge gibt es', GH.TONNAMEN.every(x => ton.namen().includes(x)), GH.TONNAMEN.filter(x => !ton.namen().includes(x)).join(', ')); T.fertig();
+};

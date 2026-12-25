@@ -1,7 +1,7 @@
 /* GeisterHAUS - sw.js: offline. The app files are stored at installation; a new version replaces them.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.0';
-var STAND = '59e5f09c68';
+var VERSION = '1.0.1';
+var STAND = '53b9ca6e73';
 var KERN = 'geisterhaus-' + VERSION + '-' + STAND;
 var STIMME = 'geisterhaus-stimme';      // the voice files survive app updates: their names carry a checksum
 var STIMMEN = ['stimme/s0-3461eb15.bin'];

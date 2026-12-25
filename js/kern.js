@@ -5,7 +5,7 @@
 (function () {
     'use strict';
     const GH = window.GH = {
-        VERSION: '1.0.0',
+        VERSION: '1.0.1',
         breit: 1431, hoch: 1000, zeit: 0, bildNr: 0,
         frage: new URLSearchParams(location.search),
         raeume: {}, raumFolge: [], geister: {}, geisterFolge: [], grosse: {}, szenen: {}, fehler: []
@@ -91,7 +91,9 @@
             for (const e of alle) { const [x, y] = welt(e); try { GH.beruehre(art, e.pointerId, x, y, palme(e)); } catch (err) { GH.fehlerMelden(err); } }
         }, { passive: false });
         auf('pointerdown', 'runter'); auf('pointermove', 'zieh'); auf('pointerup', 'hoch'); auf('pointercancel', 'weg');
-        for (const n of ['touchstart', 'touchmove', 'gesturestart', 'contextmenu', 'dblclick', 'selectstart']) { document.addEventListener(n, ev => { if (!(ev.target.closest && ev.target.closest('.blatt'))) { ev.preventDefault(); } }, { passive: false }); }
+        // only the playing field swallows touches: parents' page and statistics (nutzung.js puts its own page over it) need clicks and scrolling
+        const spielfeld = z => z === feld || z === document.body || z === document.documentElement || !!(z && z.closest && z.closest('#laden, #drehen'));
+        for (const n of ['touchstart', 'touchmove', 'gesturestart', 'contextmenu', 'dblclick', 'selectstart']) { document.addEventListener(n, ev => { if (spielfeld(ev.target)) { ev.preventDefault(); } }, { passive: false }); }
         window.addEventListener('blur', () => { for (const id of [...GH.finger.keys()]) { GH.beruehre('weg', id); } });
     };
 

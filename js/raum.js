@@ -42,10 +42,12 @@
             this.def = def; this.raum = raum; this.id = def.id; this.x = def.x; this.y = def.y; this.z = def.z == null ? .2 : def.z;
             this.eigen = lage(def.a); this.teile = {}; for (const t of def.teile || []) { this.teile[t.id] = lage(t.a); }
             this.zuege = []; this.wert = {}; this.offen = {}; this.spaeter = [];
-            this.wr = 0; this.wv = 0; this.hy = 0; this.hv = 0; this.q = 0; this.qv = 0; this.weh = 0; this.wehV = 0; this.angefasst = 0; this.t0 = GH.saatVon(def.id) % 100;
+            this.wr = 0; this.wv = 0; this.hy = 0; this.hv = 0; this.q = 0; this.qv = 0; this.weh = 0; this.wehV = 0; this.angefasst = 0; this.hex = null; this.hx = this.hy2 = this.hr = 0; this.hk = 1; this.ht = 0; this.t0 = GH.saatVon(def.id) % 100;
             const ax = def.ax == null ? def.w / 2 : def.ax, ay = def.ay == null ? def.h : def.ay; this.ax = ax; this.ay = ay;
             this.mx = this.x - ax + def.w / 2; this.my = this.y - ay + def.h / 2;
         }
+        // middle on the screen, bewitched or not
+        get cx() { return this.mx + this.hx; } get cy() { return this.my + this.hy2; }
         t(id) { return id ? this.teile[id] || (GH.fehlerMelden(new Error(this.raum.id + '/' + this.id + ': Teil fehlt: ' + id)), this.eigen) : this.eigen; }
         wackel(k) { this.wv += (k || 1) * 1.7 * (GH.zufall() < .5 ? -1 : 1); }
         huepf(k) { if (this.hy === 0) { this.hv = -330 * Math.sqrt(k || 1); this.qv += 3; } }
@@ -67,6 +69,8 @@
         leuchte(s, o) { const [x, y] = this.ort(o && o.x, o && o.y); this.raum.blitzer.push({ x, y, z: this.z + .25, r: o && o.r || 260, farbe: o && o.farbe || [1, .8, .45], st: o && o.st || 1, t: 0, d: s || 1 }); }
         takt(dt) {
             const d = this.def;
+            // hex = { x, y, rot, k, ton } wanted by unfug.js (null = back to normal), reached softly
+            { const h = this.hex, g = h ? 7 : 11; this.hx = GH.nah(this.hx, h ? h.x || 0 : 0, g, dt); this.hy2 = GH.nah(this.hy2, h ? h.y || 0 : 0, g, dt); this.hr = GH.nah(this.hr, h ? h.rot || 0 : 0, g, dt); this.hk = GH.nah(this.hk, h ? h.k || 1 : 1, g, dt); this.ht = GH.nah(this.ht, h && h.ton ? 1 : 0, 6, dt); if (h && h.ton) { this.hton = h.ton; } }
             this.wv += (-this.wr * 190 - this.wv * 5.5) * dt; this.wr += this.wv * dt;
             this.qv += (-this.q * 260 - this.qv * 9) * dt; this.q += this.qv * dt;
             if (this.hv || this.hy) { this.hv += 1500 * dt; this.hy += this.hv * dt; if (this.hy >= 0) { this.hy = 0; this.qv += Math.min(4, Math.abs(this.hv) / 110); this.hv = Math.abs(this.hv) > 130 ? -this.hv * .34 : 0; } }
@@ -81,19 +85,21 @@
             if (this.def.tu) { this.def.tu(this); } else { this.wackel(); this.ton('klopf'); }
         }
         // hit test in room coordinates; small things get a zone of at least 116 units
-        trifft(x, y, extra) { const w = Math.max(116, this.def.w * .92) / 2 + (extra || 0), h = Math.max(116, this.def.h * .92) / 2 + (extra || 0); return Math.abs(x - this.mx) < w && Math.abs(y - this.my) < h; }
+        trifft(x, y, extra) { const w = Math.max(116, this.def.w * .92) / 2 + (extra || 0), h = Math.max(116, this.def.h * .92) / 2 + (extra || 0); return Math.abs(x - this.cx) < w && Math.abs(y - this.cy) < h; }
         zeichne(b, ox, oy, bl) {
             const d = this.def, e = this.eigen, s = bl[d.id]; if (!s) { return; }
-            const X = this.x + e.dx + ox, Y = this.y + e.dy + this.hy + oy, rot = e.rot + this.wr * .12, sx = e.sx * (1 + this.q * .32), sy = e.sy * (1 - this.q * .32), c = Math.cos(rot), si = Math.sin(rot);
+            const hk = this.hk, rot = e.rot + this.wr * .12 + this.hr, sx = e.sx * (1 + this.q * .32) * hk, sy = e.sy * (1 - this.q * .32) * hk, c = Math.cos(rot), si = Math.sin(rot);
+            let X = this.x + e.dx + ox, Y = this.y + e.dy + this.hy + oy; if (hk !== 1 || this.hr || this.hx || this.hy2) { const mx = this.mx - this.x, my = this.my - this.y, ch = Math.cos(this.hr), sh = Math.sin(this.hr); X += this.hx + mx - (mx * ch - my * sh) * hk; Y += this.hy2 + my - (mx * sh + my * ch) * hk; }      // around its middle
+            const ton = this.faerbe || (this.ht > .02 ? this.hton.map(v => 1 + (v - 1) * this.ht) : undefined), zz = this.zPlus || 0;
             const male = (t, sp) => {
                 const o = this.teile[t.id]; if (o.a * e.a < .01) { return; }
                 let px = (t.x - this.ax) * sx, py = (t.y - this.ay) * sy; let ddx = o.dx, ddy = o.dy;
                 if (t.schaut) { const m = GH.blickziel(X, Y); o.bx = GH.nah(o.bx || 0, m[0] * t.schaut, 7, .016); o.by = GH.nah(o.by || 0, m[1] * t.schaut, 7, .016); ddx += o.bx; ddy += o.by; }
-                px += ddx; py += ddy; const x = X + px * c - py * si, y = Y + px * si + py * c, opt = { rot: rot + o.rot, sx: sx * o.sx, sy: sy * o.sy, z: this.z + (t.z == null ? .02 : t.z), dick: t.dick == null ? .06 : t.dick, a: o.a * e.a, leucht: o.leucht + e.leucht };
+                px += ddx * hk; py += ddy * hk; const x = X + px * c - py * si, y = Y + px * si + py * c, opt = { rot: rot + o.rot, sx: sx * o.sx, sy: sy * o.sy, z: this.z + zz + (t.z == null ? .02 : t.z), dick: t.dick == null ? .06 : t.dick, a: o.a * e.a, leucht: o.leucht + e.leucht, ton };
                 if (t.weh) { this.wehTeil = true; this.stoff(b, sp, x, y, opt, t); } else { b.bild('welt', sp, x, y, opt); }
             };
             for (const t of d.teile || []) { if (t.unter) { male(t, bl[d.id + '/' + t.id]); } }
-            const opt = { rot, sx, sy, z: this.z, dick: d.dick == null ? .12 : d.dick, a: e.a, leucht: e.leucht };
+            const opt = { rot, sx, sy, z: this.z + zz, dick: d.dick == null ? .12 : d.dick, a: e.a, leucht: e.leucht, ton };
             if (d.weh) { this.stoff(b, s, X, Y, opt, d); } else { b.bild('welt', s, X, Y, opt); }
             for (const t of d.teile || []) { if (!t.unter) { male(t, bl[d.id + '/' + t.id]); } }
         }
@@ -134,8 +140,8 @@
         frei() { if (this.blatt) { this.blatt.frei(); this.blatt = null; } this.bereit = !!GH.ohneBild; }
         takt(dt) { for (const d of this.dinge) { d.takt(dt); } for (let i = this.blitzer.length - 1; i >= 0; i--) { const l = this.blitzer[i]; l.t += dt; if (l.t > l.d) { this.blitzer.splice(i, 1); } } }
         triff(x, y) {
-            for (let i = this.sortiert.length - 1; i >= 0; i--) { const d = this.sortiert[i]; if (d.def.tu && Math.abs(x - d.mx) < d.def.w / 2 && Math.abs(y - d.my) < d.def.h / 2) { return d; } }
-            let best = null, bd = 1e9; for (const d of this.dinge) { if (d.def.tu && d.trifft(x, y, 14)) { const e = GH.abstand(x, y, d.mx, d.my); if (e < bd) { bd = e; best = d; } } } return best;
+            for (let i = this.sortiert.length - 1; i >= 0; i--) { const d = this.sortiert[i]; if (d.def.tu && Math.abs(x - d.cx) < d.def.w / 2 * d.hk && Math.abs(y - d.cy) < d.def.h / 2 * d.hk) { return d; } }
+            let best = null, bd = 1e9; for (const d of this.dinge) { if (d.def.tu && d.trifft(x, y, 14)) { const e = GH.abstand(x, y, d.cx, d.cy); if (e < bd) { bd = e; best = d; } } } return best;
         }
         // layers nearer to the viewer move faster: ox, oy = shift of the whole room while walking on, ka = small camera sway
         zeichne(b, ox, oy) {
@@ -144,9 +150,9 @@
             b.bild('welt', bl._hinten, ox, oy, { z: 0, dick: .16 });
             b.bild('welt', bl._boden, ox, 764 + oy, { z: 0, dick: .86 });
             this.wege(b, ox, oy);
-            for (const d of this.sortiert) { const zx = tief(d.z); if (Math.abs(d.mx + zx) > GH.breit / 2 + d.def.w) { continue; } d.zeichne(b, zx, tiefY(d.z), bl); }
+            for (const d of this.sortiert) { const zx = tief(d.z); if (Math.abs(d.cx + zx) > GH.breit / 2 + d.def.w) { continue; } d.zeichne(b, zx, tiefY(d.z), bl); }
             const t = GH.zeit;
-            for (const l of this.def.lampen || []) { if (l.wenn && !l.wenn(this)) { continue; } const f = l.flacker ? 1 + (GH.rauschen(t * 5.2, l.x * .1) - .5) * .34 * l.flacker : 1; b.licht(l.x + tief(l.z || .3), l.y + oy, l.z || .3, l.r || 380, l.farbe || [1, .7, .38], (l.st || .8) * 1.35 * f, !!l.schatten); }
+            for (const l of this.def.lampen || []) { if (l.wenn && !l.wenn(this)) { continue; } const f = l.flacker ? 1 + (GH.rauschen(t * 5.2, l.x * .1) - .5) * .34 * l.flacker : 1; b.licht(l.x + tief(l.z || .3), l.y + oy, l.z || .3, l.r || 380, l.farbe || [1, .7, .38], (l.st || .8) * 1.35 * f * (this.dimm == null ? 1 : Math.max(.15, this.dimm)), !!l.schatten); }
             for (const l of this.blitzer) { const k = Math.sin(Math.min(1, l.t / l.d) * Math.PI); b.licht(l.x + ox, l.y + oy, Math.min(.95, l.z), l.r, l.farbe, l.st * k, false); }
             for (const f of this.def.fenster || []) { this.fenster(b, f, ox, oy); }
         }

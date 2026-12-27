@@ -5,7 +5,7 @@
 (function () {
     'use strict';
     const GH = window.GH = {
-        VERSION: '1.0.1',
+        VERSION: '2.0.0',
         breit: 1431, hoch: 1000, zeit: 0, bildNr: 0,
         frage: new URLSearchParams(location.search),
         raeume: {}, raumFolge: [], geister: {}, geisterFolge: [], grosse: {}, szenen: {}, fehler: []
@@ -41,8 +41,8 @@
     window.addEventListener('unhandledrejection', e => GH.fehlerMelden(e.reason));
 
     // ---------- settings and progress ----------
-    const EINST = { ton: true, musik: true, stimme: true, mut: 'kuschelig', qualitaet: 'auto', stufe: 3 };
-    const STAND = { album: {}, gross: {}, naechte: 0, nacht: null, ersteHilfe: 0 };
+    const EINST = { ton: true, musik: true, stimme: true, mut: 'kuschelig', knobel: 1, qualitaet: 'auto', stufe: 3 };
+    const STAND = { album: {}, gross: {}, sterne: {}, naechte: 0, nacht: null, uebung: {}, erkl: {} };
     const lies = (k, vor) => { try { return Object.assign({}, vor, JSON.parse(localStorage.getItem(k) || '{}')); } catch (e) { return Object.assign({}, vor); } };
     const schreib = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: play without saving */ } };
     if (GH.frage.has('bilder') && !GH.frage.has('behalten')) { try { localStorage.clear(); } catch (e) { /* tests start empty */ } }
@@ -50,6 +50,7 @@
     GH.stand = lies('geisterhaus-stand', STAND);
     for (const k of ['ton', 'musik', 'stimme']) { if (GH.frage.has(k)) { GH.einst[k] = GH.frage.get(k) !== '0'; } }
     if (GH.frage.has('mut')) { GH.einst.mut = GH.frage.get('mut'); }
+    if (GH.frage.has('knobel')) { GH.einst.knobel = +GH.frage.get('knobel'); }
     if (GH.frage.has('stufe')) { GH.einst.qualitaet = 'fest'; GH.einst.stufe = +GH.frage.get('stufe'); }
     GH.einstSichern = () => schreib('geisterhaus-einst', GH.einst);
     GH.sichern = () => { if (!GH.frage.has('demo')) { schreib('geisterhaus-stand', GH.stand); } };

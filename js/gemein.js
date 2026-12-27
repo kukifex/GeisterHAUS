@@ -83,6 +83,8 @@
     knopf('k-album', '#3f9a94', s => { s.form('M-30 -20C-16 -27 -6 -24 0 -17C6 -24 16 -27 30 -20V20C16 14 6 16 0 24C-6 16 -16 14 -30 20Z', { f: '#fff3d6', m: 'papier', l: 4 }); s.strich('M0 -16V22', { f: '#8a6a9a', l: 3.5 }); s.form('M-22 8C-24 -14 -8 -14 -8 0V9L-12 5L-15 9L-19 5Z', { f: '#a8d8ff', l: 2.6 }); s.tupf(-17, -3, 2, '#2a1a4a'); s.tupf(-12, -3, 2, '#2a1a4a'); s.form('M8 8C6 -12 22 -13 22 1V9L18 5L15 9L11 5Z', { f: '#ffc0dc', l: 2.6 }); s.tupf(13, -2, 2, '#2a1a4a'); s.tupf(18, -2, 2, '#2a1a4a'); });
     knopf('k-zurueck', '#7a5ac8', s => { s.strich('M12 -24L-14 0L12 24', { f: '#2a1a4a', l: 21 }); s.strich('M12 -24L-14 0L12 24', { f: '#fff3d0', l: 13 }); });
     knopf('k-rad', '#5a5680', s => { let d = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? 20 : 29; d += (i ? 'L' : 'M') + Math.cos(a - .12) * r + ' ' + Math.sin(a - .12) * r + 'L' + Math.cos(a + .2) * r + ' ' + Math.sin(a + .2) * r; } s.form(d + 'Z', { f: ['#e8ecff', '#9aa0c8'], l: 4, m: 'metall' }); s.form(O.oval(0, 0, 9), { f: '#3c3860', l: 3.5 }); });
+    // how tricky: a ghost thinking hard; its one to three stars are drawn by ui.js
+    knopf('k-knobel', '#5a3fb0', s => { s.form('M-24 24C-30 -8 -24 -34 0 -34C24 -34 30 -8 24 24L13 15L2 25L-10 15Z', { f: ['#ffffff', '#bfe4ff'], l: 4 }); s.tupf(-9, -10, 5, '#2a1450'); s.tupf(9, -10, 5, '#2a1450'); s.strich('M-5 4C-2 8 3 8 6 4', { f: '#2a1450', l: 3 }); s.strich('M22 -34C22 -46 38 -46 37 -34C36 -27 29 -27 29 -19', { f: '#ffd35c', l: 6 }); s.tupf(29, -10, 4, '#ffd35c'); });
     knopf('k-los', '#d8743c', s => { s.form('M-14 -26L27 0L-14 26Z', { f: ['#fff8dc', '#ffd98a'], l: 5 }); });
 
     // light of a lantern in a child's hand: a wide warm pool with shadows and a bright heart

@@ -1,0 +1,9 @@
+/* Pictures of the ten little games and of a bewitched room: ?bilder=b-spiele&spiel=<kind>&raum=<room>&knobel=1..3  -> f-<kind>-1..4.jpg, u-<room>.jpg for &unfug=1 */
+window.BILDER = async h => {
+    const GH = window.GH, raum = GH.frage.get('raum') || 'kueche', art = GH.frage.get('spiel'), n = GH.neueNacht(), da = async () => { while (GH.szene.wartet) { GH.szene.raum.baue(500); GH.takt(1 / 60); await new Promise(r => setTimeout(r)); } GH.blende.t = 0; GH.bild.blende.an = 0; }; n.gross.raum = 'x'; n.wetter = 'klar'; const id = GH.geisterFolge.find(g => GH.geister[g].raum === raum && (!art || GH.FANGART[g] === art)) || GH.geisterFolge.find(g => GH.geister[g].raum === raum);
+    GH.neuUebung = 1; GH.stand.uebung = { 1: .5, 2: .5, 3: .8 }; while (!GH.geisterKlein.baue(300)) { await new Promise(r => setTimeout(r)); }
+    n.geister = [{ id, raum, ding: GH.verstecke(raum).find(v => (GH.geister[id].ort || []).includes(v)), da: false, beute: 'ballons' }]; GH.geh('raum', { raum }); await da(); GH.geistBild(id, true); const s = GH.szene, g = s.gaeste[0]; h.lauf(1.4);
+    if (GH.frage.has('unfug')) { await h.bild('u-' + raum); h.finger([[g.vx - 80, g.vy + 40]]); h.lauf(1); await h.bild('u-' + raum + '-spur'); h.finger([]); const d = g.unfug.liste[0]; if (!d) { return; } s.beruehrt(d.cx, d.cy, null); h.lauf(.45); await h.bild('u-' + raum + '-heil'); return; }
+    g.raus(); h.lauf(2.6); for (let i = 1; i <= 4; i++) { h.lauf(i === 1 ? 1 : 1.5); if (i === 3 || i === 4) { const z = g.z === 'spiel' && g.spiel.ziel(); if (z) { h.finger([[z.x, z.y]]); h.lauf(.05); h.finger([]); h.lauf(.4); } } await h.bild('f-' + g.spiel.art + '-' + i); }
+    for (let i = 0; i < 60 && g.z === 'spiel'; i++) { g.spiel.helfen(); for (let j = 0; j < 20 && g.z === 'spiel'; j++) { h.lauf(.06); } } for (let i = 0; i < 60 && g.z !== 'lachanfall'; i++) { h.lauf(.05); } h.lauf(1.1); await h.bild('f-' + g.spiel.art + '-gewonnen');
+};

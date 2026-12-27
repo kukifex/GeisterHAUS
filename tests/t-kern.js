@@ -13,5 +13,7 @@ window.PRUEF = h => {
     T.halte = l => l.map(p => T.runter(p[0], p[1])); T.los = l => { for (const i of l || [...GH.finger.keys()]) { T.hoch(i); } };
     T.raum = async (id, mehr) => { GH.blende.ziel = 0; GH.geh('raum', Object.assign({ raum: id }, mehr)); await T.bis(() => !GH.szene.wartet, 20); };
     T.fertig = m => { GH.ergebnis = Object.assign({ ok: !rot && !GH.fehler.length, rot, log }, m); };
-    GH.stand.erklaert = 9; void h; return T;
+    // plays like a child that knows what to do, one tap at a time (lanterns only where the game asks for them): call it about every 5th step
+    T.klug = s => { const u = s.gaeste.find(g => g.z === 'spiel'); if (u) { const p = u.spiel.art === 'haschen' ? (u.spiel.z === 'da' ? u.g : null) : u.spiel.ziel(); if (p) { T.tippSofort(p.x, p.y); } return; } if (s.gaeste.some(g => g.z !== 'versteckt')) { return; } const g = s.gaeste[0]; if (!g) { return; } const d = g.unfug && g.unfug.liste[0]; if (d) { T.tippSofort(d.cx, d.cy); } else { T.tippSofort(g.vx, g.vy); } };
+    void h; return T;
 };

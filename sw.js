@@ -1,10 +1,10 @@
 /* GeisterHAUS - sw.js: offline. The app files are stored at installation; a new version replaces them.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.1';
-var STAND = '53b9ca6e73';
+var VERSION = '2.0.0';
+var STAND = '2fac089e7a';
 var KERN = 'geisterhaus-' + VERSION + '-' + STAND;
 var STIMME = 'geisterhaus-stimme';      // the voice files survive app updates: their names carry a checksum
-var STIMMEN = ['stimme/s0-3461eb15.bin'];
+var STIMMEN = ['stimme/s0-ff063836.bin'];
 var LISTE = [
     /* LISTE-ANFANG */
     './',
@@ -29,6 +29,7 @@ var LISTE = [
     'img/raeume/speisekammer.jpg',
     'img/raeume/turm.jpg',
     'js/album.js',
+    'js/fangspiele.js',
     'js/fest.js',
     'js/frisch.js',
     'js/geist.js',
@@ -75,6 +76,7 @@ var LISTE = [
     'js/ton.js',
     'js/tonliste.js',
     'js/ui.js',
+    'js/unfug.js',
     'kukifex.json',
     'lib/pixi-LICENSE.txt',
     'lib/pixi.min.js',

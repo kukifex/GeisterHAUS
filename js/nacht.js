@@ -23,6 +23,7 @@
         nimm(neu, zahl - (bekannt.length ? 2 : 0)); nimm(bekannt, zahl); nimm(neu, zahl);
         const besetzt = {}; for (const g of w) { const def = GH.geister[g.id], V = GH.verstecke(g.raum), lieb = def.raum === g.raum ? (def.ort || []).filter(o => V.includes(o)) : []; const frei = l => l.filter(o => !(besetzt[g.raum] || []).includes(o)); const a = frei(lieb), b = frei(V); g.ding = a.length && GH.zufall() < .62 ? GH.eins(a) : GH.eins(b.length ? b : V); (besetzt[g.raum] = besetzt[g.raum] || []).push(g.ding); }
         const wetter = nr === 1 ? 'klar' : GH.eins(['klar', 'klar', 'regen', 'gewitter', 'schnee', 'vollmond', 'wolken'].filter(x => !alt || x === 'klar' || x !== alt.wetter));
+        const B = GH.mische(['ballons', 'geschenk', 'kronen', 'limo', 'trompete', 'kugel', 'kekse']); w.forEach((g, i) => { g.beute = B[i % B.length]; });      // what each of them has pinched for the party
         GH.stand.nacht = { nr, wetter, fest: nr % 4 === 0, geister: w, gross: { id: gr.id, raum: gr.raum, da: false }, begruesst: false }; GH.sichern(); return GH.stand.nacht;
     };
     // a saved night must fit the rooms of this version

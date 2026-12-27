@@ -174,8 +174,11 @@
             zeig(0, 0, opt); this.gesicht(b, G, al, 0, 0);
             if (this.wirbel) { const w = this.wirbel; for (let i = 0; i < w.n; i++) { const a2 = GH.zeit * 4.4 + i * 6.283 / w.n, sp = GH.gemein.teil(w.art, i), k = 44 / sp.h; b.bild(GH.gemein.leuchtet[w.art] ? 'glanz' : 'vorn', sp, this.x + Math.cos(a2) * w.r * .8 * this.gr, this.y - 96 * this.gr + S2(a2) * w.r * .55 * this.gr - 20, { rot: a2, sx: k, sy: k, a: al }); } }
         }
+        // the same ghost at another place, with another look: { miene, a, blinz (false = never blinks), ton }
+        kopie(b, x, y, o) { const s = GH.geistBild(this.id); if (!s) { return; } const mi = this.mi, bl = this.blinz, P = this.netz.p, dx = x - this.x, dy = y - this.y, a = o && o.a == null ? 1 : o.a; if (o && o.miene) { this.mi = o.miene; } if (o && o.blinz === false) { this.blinz = 9; } else if (o && o.blinz === true) { this.blinz = -.05; }
+            b.netz('geist', s, NX, NY, (u, v, q) => { const n = (Math.round(v * NY) * (NX + 1) + Math.round(u * NX)) * 2; q[0] = P[n] + dx; q[1] = P[n + 1] + dy; }, { z: this.z, dick: this.glueh, a, leucht: .88, ton: o && o.ton }); if (!(o && o.hinten)) { this.gesicht(b, GH.gemein.b, a, dx, dy); } this.mi = mi; this.blinz = bl; }
         gesicht(b, G, a, dx, dy) {
-            const f = this.def.gesicht; if (!f) { return; } const M = MIENEN[this.mi] || MIENEN.normal, q = [0, 0], r = [0, 0], N2 = this.netz, d = this.def, gr = (f.gr || 1) * this.gr * this.gesichtK * (1 - GH.weich(K(this.zug * 1.7 - .4, 0, 1)) * .85);
+            const f = this.def.gesicht; if (!f || this.vonHinten) { return; } const M = MIENEN[this.mi] || MIENEN.normal, q = [0, 0], r = [0, 0], N2 = this.netz, d = this.def, gr = (f.gr || 1) * this.gr * this.gesichtK * (1 - GH.weich(K(this.zug * 1.7 - .4, 0, 1)) * .85);
             if (Math.cos(this.pose.dreh || 0) < 0) { return; }
             const fx = f.x == null ? .5 : f.x, fy = f.y == null ? .4 : f.y, ab = (f.ab || 54) / d.w / 2 * this.gesichtK; N2.ort(fx - .1, fy, q); N2.ort(fx + .1, fy, r); const rot = Math.atan2(r[1] - q[1], r[0] - q[0]), qu = K(GH.abstand(q[0], q[1], r[0], r[1]) / (.2 * d.w * this.gr), .3, 1.6), o = (sx, sy, ro) => ({ z: this.z + .02, dick: this.glueh * .6, a, leucht: 1, rot: rot + (ro || 0), sx: gr * sx * qu, sy: gr * sy });
             const bx = this.blick[0] * 8 * gr, by = this.blick[1] * 8 * gr; let art = M[0] || f.augen || 'rund'; const eins = art === 'eins' || (f.augen === 'eins');

@@ -68,7 +68,7 @@
         zelle(x, y) { for (const id in Z) { const [a, b, w, h] = Z[id]; if (Math.abs(x - a) < w / 2 + 8 && Math.abs(y - b) < h / 2 + 8) { return id; } } return null; },
         runter(f) { if (this.wartet) { return; } this.begruessen(); if (GH.ui.triff(f.x, f.y)) { f.art = 'ui'; return; } GH.laternen.runter(f); }, hoch(f) { GH.laternen.hoch(f); },
         tipp(f) { if (f.art === 'ui') { GH.ui.tipp(f); return; } if (this.wartet || this.wahl) { return; } const id = this.zelle(f.x, f.y); if (id) { this.gehe(id, f.x, f.y); return; } const d = this.r.triff(f.x, f.y); if (d) { d.tu(); } else { GH.teilchen.neu('stern', 6, { x: f.x, y: f.y }); GH.ton.spiel('pling', { v: .5, h: 1.3 - f.y / 1000, pan: f.x / 700 }); } },
-        knopf(n, f) { if (n === 'album') { GH.blende.zu(f.x, f.y, () => GH.geh('album')); } },
+        knopf(n, f) { if (n === 'knobel') { GH.einst.knobel = GH.knobel() % 3 + 1; GH.einstSichern(); GH.sag('knobel' + GH.einst.knobel, { vorrang: true }); GH.teilchen.neu('stern', 6 * GH.einst.knobel, { x: f.x, y: f.y - 30, vy: -160 }); this.hilfe = 0; } if (n === 'album') { GH.blende.zu(f.x, f.y, () => GH.geh('album')); } },
         gehe(id, x, y) { this.wahl = id; const [a, b] = Z[id]; GH.ton.spiel('tuer', { pan: a / 700 }); GH.teilchen.neu('stern', 12, { x: a, y: b }); GH.raumHolen(id); GH.blende.zu(a, b, () => { this.wahl = null; GH.geh('raum', { raum: id, x: a, y: b }); }); void x; void y; },
         zeichne(b) {
             const G = GH.gemein, n = GH.stand.nacht; GH.stimmungSetzen(GH.stimmungFuer(GH.raeume.aussen), null, 0); if (this.wartet) { return; } this.r.zeichne(b, 0, 0);
@@ -85,7 +85,7 @@
             if (GH.wetter === 'schnee' || GH.wetter === 'regen' || GH.wetter === 'gewitter') { const s = GH.wetter === 'schnee', sp = s ? G.teil('flocke', 0) : G.b.weiss, z = Math.round((s ? 90 : 70) * GH.bild.q.teilchen); for (let i = 0; i < z; i++) { const p = i * .618 % 1, q = i * .377 % 1, y = (GH.zeit * (s ? .05 + q * .06 : .75 + q * .4) + p) % 1, x = ((q * 7.3 + (s ? Math.sin(GH.zeit * .6 + i) * .02 : y * .05)) % 1 - .5) * (GH.breit + 100); b.bild('glanz', sp, x, y * 1000, s ? { sx: .3 + q * .4, sy: .3 + q * .4, a: .7, rot: i + GH.zeit * .4 } : { sx: .3, sy: 5, rot: .1, a: .2, ton: [.7, .85, 1] }); } }
         },
         oberflaeche(b) {
-            if (this.wartet) { GH.warteBild(b); return; } GH.ui.zeichne(b, ['album', 'rad']);
+            if (this.wartet) { GH.warteBild(b); return; } GH.ui.zeichne(b, ['album', 'rad', 'knobel']);
             if (this.t > 3.5 && this.hilfe > 3.5 && !this.wahl) { const w = GH.wachIn('halle') ? 'halle' : (GH.wegZu('bad') || [])[2] || (GH.wachIn('bad') ? 'bad' : null); if (w) { GH.handZeichne(b, Z[w][0] + 30, Z[w][1] + 10); } }
         }
     };
